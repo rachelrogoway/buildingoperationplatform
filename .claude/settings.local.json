@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker-compose build *)",
+      "Bash(docker-compose up *)",
+      "Bash(docker-compose restart *)",
+      "Bash(docker-compose logs *)",
+      "Bash(curl -s http://localhost:8000/api/devices/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} /api/actions/\\\\n\" http://localhost:8000/api/actions/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} /api/schedules/\\\\n\" http://localhost:8000/api/schedules/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} /api/actions/pending\\\\n\" http://localhost:8000/api/actions/pending)",
+      "Bash(curl -s -X POST http://localhost:8000/api/demo/scenario/auto_hvac_schedule)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'OK {len\\(d\\)} devices'\\)\")",
+      "Bash(curl -s -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"target_system\\\\\":\\\\\"shelly\\\\\",\\\\\"target_device_id\\\\\":\\\\\"test\\\\\",\\\\\"target_device_name\\\\\":\\\\\"test\\\\\",\\\\\"action_type\\\\\":\\\\\"relay_on\\\\\"}\" http://localhost:8000/api/actions/)",
+      "Bash(curl -s http://localhost:8000/api/schedules/)",
+      "PowerShell(docker exec buildingoperationmanager-frontend-1 npm install @types/http-proxy --save-dev 2>&1)",
+      "Bash(curl -s http://localhost:8000/api/events/recent?count=5)",
+      "Bash(curl -s http://localhost:3000/api/events/?limit=5)",
+      "Bash(curl -sv http://localhost:3000/api/events/?limit=5)",
+      "Bash(curl -s http://localhost:3000/api/events?limit=5)",
+      "Bash(curl -sv http://localhost:3000/api/events?limit=5)",
+      "Bash(curl -s \"http://localhost:8000/api/events?limit=5\")",
+      "Bash(curl -sv \"http://localhost:8000/api/events?limit=2\")",
+      "Bash(docker restart *)",
+      "Bash(curl -sv \"http://localhost:3000/api/events/?limit=2\")",
+      "Bash(curl -s \"http://localhost:8000/api/events?limit=2\")",
+      "Bash(curl -s \"http://localhost:3000/api/events/?limit=2\")",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/api/events/?limit=100\" -UseBasicParsing 2>&1)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/api/events/\" -UseBasicParsing 2>&1)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/openapi.json\" -UseBasicParsing)",
+      "PowerShell(python -c \"import sys,json; paths=json.loads\\(sys.stdin.read\\(\\)\\)['paths']; [print\\(p\\) for p in paths if 'event' in p.lower\\(\\)]\")",
+      "PowerShell($spec = \\(Invoke-WebRequest -Uri \"http://localhost:8000/openapi.json\" -UseBasicParsing\\).Content | ConvertFrom-Json; $spec.paths.PSObject.Properties.Name | Where-Object { $_ -match \"event\" })",
+      "PowerShell($spec = \\(Invoke-WebRequest -Uri \"http://localhost:8000/openapi.json\" -UseBasicParsing\\).Content | ConvertFrom-Json; $spec.paths.PSObject.Properties.Name)",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:8000/api/demo/burst\" -Method POST -ContentType \"application/json\" -Body '{\"count\": 8}')"
+    ]
+  }
+}
